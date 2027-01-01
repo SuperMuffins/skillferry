@@ -2,13 +2,25 @@
 
 Find out when two coding agents are following different versions of the same project skill. SkillFerry compares local `SKILL.md` files, previews bundled workflows and installs missing copies without overwriting edits.
 
-Node.js 22+ · No runtime dependencies · Runs offline
+Node.js 22+ · No runtime dependencies · Runs offline · [v0.2.0 release](https://github.com/SuperMuffins/skillferry/releases/tag/v0.2.0)
 
 For example, Codex and Antigravity can use one copy of a skill while Claude Code uses another. After someone edits just one copy, `audit` identifies the folders to compare.
 
 ```text
 different cli-compat .agents/skills/cli-compat, .claude/skills/cli-compat
 ```
+
+## Check a project in one command
+
+From a trusted project root, run this in PowerShell or Bash with Node.js 22+ and npm.
+
+```sh
+npm exec --yes --ignore-scripts --package=https://github.com/SuperMuffins/skillferry/archive/0d519f89315a9fdf88b4389f183428b2513cdad1.tar.gz -- skillferry audit
+```
+
+The URL pins the source to the commit behind v0.2.0. npm downloads it into its cache and may check GitHub again on later runs. The audit leaves your project files and global packages untouched. Use the checkout below to work fully offline after cloning.
+
+If you see `No project skills found.`, try the demo below. If you see `different`, compare the reported folders before deciding which changes to keep.
 
 ## Try it in a checkout
 
@@ -130,7 +142,11 @@ Exit codes are `0` for success, `1` for a difference or missing required copy, a
 
 The CLI installs instructions. Your agent runs the workflow when invoked. Discovery depends on the client version and settings.
 
-## Development
+## Contribute
+
+Want to try a small change? Start with [reporting the first differing line](https://github.com/SuperMuffins/skillferry/issues/1). To reproduce the problem, run `npm run demo` and look at the second audit. It tells you which files disagree, but leaves you to find the changed line.
+
+Other tasks include [case differences across operating systems](https://github.com/SuperMuffins/skillferry/issues/2) and [validating portable skill names](https://github.com/SuperMuffins/skillferry/issues/3).
 
 Run `node --test` from the checkout. See the [contribution guide](CONTRIBUTING.md) for starter tasks and the [Turkish roadmap](ROADMAP.tr.md) for the release plan.
 
