@@ -223,3 +223,33 @@ test('audit --json rejects CLI misuse and emits no partial stdout on errors', t 
   assert.equal(linkErr.stdout, '');
   assert.match(linkErr.stderr, /^skillferry: /);
 });
+
+test('catalog checks device names even on systems where they are legal', t => {
+  const { root, put } = project(t);
+  if (process.platform !== 'win32') {
+    for (const name of ['aux', 'con', 'prn', 'nul', 'com1', 'com9', 'lpt1', 'lpt9']) {
+      put(name + '/' + name + '/SKILL.md', '---\nname: ' + name + '\ndescription: Valid text\n---\nBody');
+      assert.throws(() => catalog(join(root, name)), new RegExp('reserved.*' + name, 'i'));
+    }
+  }
+  for (const name of ['console', 'com10', 'lpt1-guide']) {
+    put('valid/' + name + '/SKILL.md', '---\nname: ' + name + '\ndescription: Valid text\n---\nBody');
+  }
+  assert.equal(catalog(join(root, 'valid')).size, 3);
+});
+
+test('catalog accepts plain text and identifies ambiguous YAML descriptions', t => {
+  const { root, put } = project(t);
+  function write(description) {
+    put('sample/SKILL.md', '---\nname: sample\ndescription: ' + description + '\n---\nBody');
+  }
+  for (const text of ['true', 'Null', '~', '0x1f', '-42', '1.25e3', '.NaN', '2026-10-01',
+    '[a, b]', '{a: b}', '*alias', '|', 'a: b', 'text # comment', '  ']) {
+    write(text);
+    assert.throws(() => catalog(root), /description.*sample/i, text);
+  }
+  for (const text of ['Review C# projects', 'Check https://example.org', '3 ways to check a CLI']) {
+    write(text);
+    assert.equal(catalog(root).get('sample').description, text);
+  }
+});

@@ -10,6 +10,20 @@ Start with a workflow or compatibility problem you have experienced. Describe th
 4. Add an example prompt to the README. In the PR, include a small synthetic example, what you observed and one case where the skill should stay inactive.
 5. Run `node --test`. The catalog test compares each preview with files installed in a temporary project. Describe any manual client testing separately.
 
+## Portable catalog headers
+
+Use lowercase letters, digits and single hyphens. Windows reserves the exact
+names `con`, `prn`, `aux`, `nul`, `com1`–`com9` and `lpt1`–`lpt9` even for folders.
+Choose a descriptive name such as `con-guide` instead.
+
+Use a plain, unquoted sentence for the description. Avoid leading YAML indicators,
+surrounding whitespace, tabs, comments (` #`), a trailing colon and colon-space.
+Collections, tags, anchors, aliases and block scalars are outside this subset.
+Spell out the task instead of using a standalone number, date, boolean or null
+value. For example, use `Check release dates` instead of `2026-10-01`.
+URLs and words such as `C#` are fine. This check is deliberately conservative
+and does not implement a general YAML parser.
+
 ## Improve the CLI
 
 Add a failing example to `test/cli.test.js`, then run `node --test` on Node.js 22 or later. Use temporary folders. Preserve existing files and keep commands offline. Each PR should solve one independently useful problem.
