@@ -1,0 +1,26 @@
+# Contributing to SkillFerry
+
+Start with a workflow or compatibility problem you have experienced. Describe the smallest example that shows the problem, your operating system, and the relevant client and Node.js versions. Redact private paths, tokens and customer data.
+
+## Add a workflow
+
+1. Create `skills/<name>/SKILL.md` using a short lowercase name with hyphens. The portable catalog currently accepts a single Markdown file per skill.
+2. Follow the frontmatter in [cli-compat](skills/cli-compat/SKILL.md). Put `name` first and a plain, single-line `description` second. Keep the name identical to its folder. Explain when the agent should use the workflow.
+3. Include a decision that benefits from domain experience, a concrete verification step and the expected output. Keep external actions under the user's control.
+4. Add an example prompt to the README. In the PR, include a small synthetic example, what you observed and one case where the skill should stay inactive.
+5. Run `node --test`. The catalog test compares each preview with files installed in a temporary project. Describe any manual client testing separately.
+
+## Improve the CLI
+
+Add a failing example to `test/cli.test.js`, then run `node --test` on Node.js 22 or later. Use temporary folders. Preserve existing files and keep commands offline. Each PR should solve one independently useful problem.
+
+## Open tasks
+
+| Task | How to demonstrate the improvement |
+| --- | --- |
+| Case differences between platforms | Create `Example` in one agent root and `example` in another. Detect this portability issue consistently on Linux and Windows without renaming either directory. |
+| Find the first differing line | Report the first changed line for divergent copies without printing their contents. Cover CRLF and a file ending early. |
+| Validate catalog metadata | Reject ambiguous YAML descriptions and reserved Windows folder names. Include positive and negative tests with isolated catalog fixtures. |
+| Client discovery checks | Record a reproducible installation and discovery test with the client version, OS, paths, and an observed limitation or fix. Use a disposable project. |
+
+Check existing issues and pull requests before starting overlapping work. A reproducible bug report is welcome even when you do not have a fix.

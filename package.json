@@ -1,0 +1,16 @@
+{
+  "name": "@supermuffins/skillferry",
+  "version": "0.2.0",
+  "description": "Inspect and install project skills for coding agents and detect drift between copies.",
+  "type": "module",
+  "bin": { "skillferry": "bin/skillferry.js" },
+  "repository": "github:SuperMuffins/skillferry",
+  "files": ["bin/skillferry.js", "src/skills.js", "skills/*/SKILL.md", "scripts/demo.js", "CONTRIBUTING.md", "ROADMAP.tr.md", "SECURITY.md"],
+  "engines": { "node": ">=22" },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/skillferry.js",
+    "demo": "node scripts/demo.js"
+  }
+}
