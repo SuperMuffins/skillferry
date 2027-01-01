@@ -83,6 +83,41 @@ Run `node /path/to/skillferry/bin/skillferry.js audit --json` in the project bei
 
 The report contains folder names and comparison results only. An empty project returns an empty `skills` array. Use the exit code to distinguish a conflict from a failed scan.
 
+### Print counts without logging project paths
+
+Use this GitHub Actions step after setting up Node.js 22+ and making a trusted copy of SkillFerry available. Run it at the root of the project you want to check. Change the CLI path if your checkout is elsewhere.
+
+```yaml
+- name: Audit agent skills
+  shell: bash
+  run: |
+    code=0
+    report=$(node ./tools/skillferry/bin/skillferry.js audit --json 2>/dev/null) || code=$?
+    if [ "$code" -le 1 ]; then
+      node -e '
+        try {
+          const input = require("node:fs").readFileSync(0, "utf8");
+          const { schemaVersion, skills } = JSON.parse(input);
+          if (schemaVersion !== 1 || !Array.isArray(skills)) throw new Error();
+          const counts = { single: 0, identical: 0, different: 0 };
+          for (const { status } of skills) {
+            if (!Object.hasOwn(counts, status)) throw new Error();
+            counts[status]++;
+          }
+          console.log(`single=${counts.single} identical=${counts.identical} different=${counts.different}`);
+        } catch {
+          process.exitCode = 2;
+        }
+      ' <<<"$report" || code=2
+    else
+      code=2
+    fi
+    if [ "$code" -eq 2 ]; then echo "SkillFerry audit failed." >&2; fi
+    exit "$code"
+```
+
+The `|| code=$?` clause lets Bash finish the report even with `set -e`. For one conflicting pair the log shows `single=0 identical=0 different=1` and the step exits with 1. On a scan or parsing error the step emits a generic message and exits with 2. Run the CLI locally to see the paths and error details.
+
 Exit codes are `0` for success, `1` for a difference or missing required copy, and `2` for usage or filesystem errors. Comparisons normalize CRLF line endings. Only the entry file is compared. Linked skill paths are rejected. Use a trusted project directory.
 
 ## Bundled workflows
