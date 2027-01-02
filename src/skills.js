@@ -2,7 +2,7 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from '
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const catalogRoot = fileURLToPath(new URL('../skills/', import.meta.url));
+const bundledRoot = fileURLToPath(new URL('../skills/', import.meta.url));
 const shared = '.agents/skills';
 const claude = '.claude/skills';
 const targets = new Map([
@@ -44,17 +44,33 @@ function readSkill(root, folder) {
   return readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 }
 
-export function catalog() {
+// A conservative subset of plain scalars, shared by YAML 1.1 and 1.2 readers.
+function plainDescription(text) {
+  if (!text || text !== text.trim() || /[\x00-\x1f]|:\s|:$|\s#/.test(text)) return false;
+  if (/^[!&*#|>'"%@\x60{},[\]]|^[-?:](?:\s|$)/.test(text)) return false;
+  if (/^(?:~|null|true|false|yes|no|on|off|y|n|[-+]?\.(?:inf|nan))$/i.test(text)) return false;
+  if (/^\d{4}-\d{1,2}-\d{1,2}(?:$|[Tt ])/.test(text)) return false;
+  if (/^[-+]?0(?:x[\da-f_]+|o[0-7_]+|b[01_]+)$/i.test(text)) return false;
+  return !/^[-+]?(?:\d[\d_]*(?::\d+)*(?:\.[\d_]*)?|\.[\d_]+)(?:e[-+]?\d+)?$/i.test(text);
+}
+
+export function catalog(catalogRoot = bundledRoot) {
   const entries = new Map();
   for (const name of readdirSync(catalogRoot).sort()) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || name.length > 64) {
       throw new Error('Invalid catalog name ' + name);
     }
+    if (/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(name)) {
+      throw new Error('Reserved Windows device name ' + name + '. Rename the folder and skill.');
+    }
     const content = readSkill(catalogRoot, name);
-    const header = content?.match(/^---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n/);
+    const header = content?.match(/^---\nname: ([^\n]+)\ndescription: ([^\n]*)\n---\n/);
     if (!header || header[1] !== name || !content.slice(header[0].length).trim()
         || readdirSync(join(catalogRoot, name)).length !== 1) {
       throw new Error('Expected a single, complete SKILL.md in ' + name);
+    }
+    if (!plainDescription(header[2])) {
+      throw new Error('Invalid description for ' + name + '. Use a single line of plain YAML text.');
     }
     entries.set(name, { name, description: header[2], content });
   }
