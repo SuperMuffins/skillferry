@@ -4,20 +4,30 @@ const get = id => document.getElementById(id);
 const left = get('shared');
 const right = get('claude');
 const statusLine = get('status');
+const sharedButton = get('match-shared');
+const claudeButton = get('match');
 
 function compare() {
   const match = left.value.replaceAll('\r\n', '\n') === right.value.replaceAll('\r\n', '\n');
   statusLine.textContent = match ? 'Identical copies · exit 0' : 'Different copies · exit 1';
   statusLine.dataset.match = String(match);
-  get('match').disabled = match;
+  // Keep focus on the activated button when its copies become identical.
+  sharedButton.setAttribute('aria-disabled', String(match));
+  claudeButton.setAttribute('aria-disabled', String(match));
 }
 
 left.addEventListener('input', compare);
 right.addEventListener('input', compare);
-get('match').addEventListener('click', () => {
-  left.value = right.value;
-  compare();
-});
+function copyTo(button, source, target) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    target.value = source.value;
+    compare();
+  });
+}
+
+copyTo(sharedButton, left, right);
+copyTo(claudeButton, right, left);
 get('reset').addEventListener('click', () => {
   left.value = left.defaultValue;
   right.value = right.defaultValue;
