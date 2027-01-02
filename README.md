@@ -148,7 +148,7 @@ The CLI installs instructions. Your agent runs the workflow when invoked. Discov
 
 Want to try a small change? Start with [reporting the first differing line](https://github.com/SuperMuffins/skillferry/issues/1). To reproduce the problem, run `npm run demo` and look at the second audit. It tells you which files disagree, but leaves you to find the changed line.
 
-Other tasks include [case differences across operating systems](https://github.com/SuperMuffins/skillferry/issues/2) and [validating portable skill names](https://github.com/SuperMuffins/skillferry/issues/3).
+Other tasks include [case differences across operating systems](https://github.com/SuperMuffins/skillferry/issues/2), [checking required skills in CI](https://github.com/SuperMuffins/skillferry/issues/5) and [making both demo editors usable as a source](https://github.com/SuperMuffins/skillferry/issues/6). See [open issues](https://github.com/SuperMuffins/skillferry/issues) for the latest status.
 
 Run `node --test` from the checkout. See the [contribution guide](CONTRIBUTING.md) for starter tasks and the [Turkish roadmap](ROADMAP.tr.md) for the release plan.
 

@@ -34,7 +34,8 @@ Add a failing example to `test/cli.test.js`, then run `node --test` on Node.js 2
 | --- | --- |
 | Case differences between platforms | Create `Example` in one agent root and `example` in another. Detect this portability issue consistently on Linux and Windows without renaming either directory. |
 | Find the first differing line | Report the first changed line for divergent copies without printing their contents. Cover CRLF and a file ending early. |
-| Validate catalog metadata | Reject ambiguous YAML descriptions and reserved Windows folder names. Include positive and negative tests with isolated catalog fixtures. |
+| [Check required skills in CI](https://github.com/SuperMuffins/skillferry/issues/5) | Use the JSON report to check two required locations. Include missing, matching and conflicting fixtures. |
+| [Choose either demo copy](https://github.com/SuperMuffins/skillferry/issues/6) | Support both copy directions with a keyboard and verify reset on mobile. |
 | Client discovery checks | Record a reproducible installation and discovery test with the client version, OS, paths, and an observed limitation or fix. Use a disposable project. |
 
 Check existing issues and pull requests before starting overlapping work. A reproducible bug report is welcome even when you do not have a fix.
