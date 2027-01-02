@@ -47,7 +47,13 @@ description: Change the database schema
 
 Always create a new migration file.</textarea></label>
         </div>
-        <div class="result"><output aria-live="polite" id="status">Comparing samples…</output><button id="match">Copy Claude version to both <span aria-hidden="true">←</span></button></div>
+        <div class="result">
+          <output aria-live="polite" id="status">Comparing samples…</output>
+          <div class="match-actions">
+            <button id="match-shared">Copy shared version to both <span aria-hidden="true">→</span></button>
+            <button id="match">Copy Claude version to both <span aria-hidden="true">←</span></button>
+          </div>
+        </div>
       </div>
       <noscript>Enable JavaScript for the demo or run the CLI below.</noscript>
       <p class="note">This demo changes sample text only. The CLI reports differences without overwriting files. Both comparisons ignore CRLF versus LF line endings.</p>
