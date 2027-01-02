@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find conflicting SKILL.md files across Codex, Claude Code, Cursor and Antigravity. Try the interactive demo or run an offline audit.">
+  <meta name="theme-color" content="#c5e8fa">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>SkillFerry — Compare agent skills across tools</title>
+  <link rel="icon" href="ferry.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <div class="sky" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="ferry.svg" width="38" height="38" alt="">SkillFerry</a>
+      <nav aria-label="Main"><a href="#demo">Demo</a><a href="#run">CLI</a><a href="#help">Contribute</a></nav>
+      <a class="git" href="https://github.com/SuperMuffins/skillferry">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="hero wrap">
+      <div class="intro">
+        <h1>Keep your agent<br>skills in sync.</h1>
+        <p>Find conflicting SKILL.md files across Codex, Claude Code, Cursor and Antigravity before your agents follow different instructions.</p>
+        <div class="actions"><a class="btn" href="#demo">Try the demo <span aria-hidden="true">↓</span></a><a href="#run">Run the CLI <span aria-hidden="true">→</span></a></div>
+      </div>
+      <img class="scene" src="harbor.svg" alt="" width="840" height="530">
+    </div>
+    <div class="sea"></div>
+  </div>
+  <main>
+    <section class="wrap" id="demo">
+      <div class="row"><h2>One skill, two copies</h2><button class="reset" id="reset">↺ &nbsp;Reset example</button></div>
+      <p>Edit either sample to compare the instructions. Everything stays in this tab.</p>
+      <div class="workbench">
+        <div class="copies">
+          <label><span class="path">.agents/skills/db-migrations/SKILL.md</span><textarea rows="7" spellcheck="false" autocomplete="off" id="shared" aria-label="Shared skill for Codex, Cursor and Antigravity">---
+name: db-migrations
+description: Change the database schema
+---
+
+Edit the latest migration file.</textarea></label>
+          <label><span class="path">.claude/skills/db-migrations/SKILL.md</span><textarea rows="7" spellcheck="false" autocomplete="off" id="claude" aria-label="Claude Code skill">---
+name: db-migrations
+description: Change the database schema
+---
+
+Always create a new migration file.</textarea></label>
+        </div>
+        <div class="result"><output aria-live="polite" id="status">Comparing samples…</output><button id="match">Copy Claude version to both <span aria-hidden="true">←</span></button></div>
+      </div>
+      <noscript>Enable JavaScript for the demo or run the CLI below.</noscript>
+      <p class="note">This demo changes sample text only. The CLI reports differences without overwriting files. Both comparisons ignore CRLF versus LF line endings.</p>
+    </section>
+    <section class="wrap" id="run">
+      <h2>Check your own project</h2>
+      <p>Run a read-only audit from a trusted project root with Node.js 22+ and npm.</p>
+      <div class="command"><code id="cmd">npm exec --yes --ignore-scripts --package=https://github.com/SuperMuffins/skillferry/archive/0d519f89315a9fdf88b4389f183428b2513cdad1.tar.gz -- skillferry audit</code><button id="copy">Copy command</button></div>
+      <div role="status" id="feedback"></div>
+      <p class="note">npm downloads the <a href="https://github.com/SuperMuffins/skillferry/releases/tag/v0.2.0">v0.2.0 source</a> into its cache. The CLI runs offline and compares only SKILL.md files. <a href="https://github.com/SuperMuffins/skillferry#readme">Read the guide ↗</a></p>
+    </section>
+    <section class="wrap" id="help">
+      <h2>Make your first contribution</h2>
+      <p>Pick a task, reproduce it locally, then share a fix with a test.</p>
+      <div class="issues">
+        <a href="https://github.com/SuperMuffins/skillferry/issues/1"><span>#1</span>Report the first differing line <b>↗</b></a>
+        <a href="https://github.com/SuperMuffins/skillferry/issues/2"><span>#2</span>Flag folder names that differ only by case <b>↗</b></a>
+        <a href="https://github.com/SuperMuffins/skillferry/issues/3"><span>#3</span>Validate skill names and descriptions <b>↗</b></a>
+      </div>
+      <a class="btn" href="https://github.com/SuperMuffins/skillferry/blob/main/CONTRIBUTING.md">Contribution guide <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img src="ferry.svg" width="32" height="32" alt="">SkillFerry</a><a href="https://github.com/SuperMuffins/skillferry/blob/main/LICENSE">MIT license</a><a href="https://github.com/SuperMuffins/skillferry/blob/main/SECURITY.md">Security</a></footer>
+</body>
+</html>

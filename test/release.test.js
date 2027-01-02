@@ -239,3 +239,27 @@ test('no-arg invocation, -h alias, and unknown commands follow CLI exit contract
   assert.equal(unknown.stdout, '');
   assert.match(unknown.stderr, /^skillferry: Unknown command\. Run skillferry --help\./);
 });
+
+test('the website example yields the same audit results on disk without changing either file', t => {
+  const { root, put, exec } = project(t);
+  const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+  const samples = [...html.matchAll(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g)].map(m => m[1]);
+  assert.equal(samples.length, 2);
+  const paths = ['.agents', '.claude'].map(base => base + '/skills/db-migrations/SKILL.md');
+  paths.forEach((file, i) => put(file, samples[i]));
+  const { stdout } = exec(1, 'audit', '--json');
+  assert.equal(JSON.parse(stdout).skills[0].status, 'different');
+  paths.forEach((file, i) => assert.equal(readFileSync(join(root, file), 'utf8'), samples[i]));
+  put(paths[0], samples[1]);
+  assert.match(exec(0, 'audit').stdout, /^identical db-migrations /);
+});
+
+test('audit ignores differing supporting files and normalizes CRLF only for comparison', t => {
+  const { root, put, exec } = project(t);
+  put(shared, 'line one\r\nline two\r\n');
+  put(claude, 'line one\nline two\n');
+  put(dirname(shared) + '/notes.txt', 'first');
+  put(dirname(claude) + '/notes.txt', 'second');
+  assert.match(exec(0, 'audit').stdout, /^identical cli-compat /);
+  assert.equal(readFileSync(join(root, shared), 'utf8'), 'line one\r\nline two\r\n');
+});

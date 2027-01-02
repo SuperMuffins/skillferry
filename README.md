@@ -4,6 +4,8 @@ Find out when two coding agents are following different versions of the same pro
 
 Node.js 22+ · No runtime dependencies · Runs offline · [v0.2.0 release](https://github.com/SuperMuffins/skillferry/releases/tag/v0.2.0)
 
+[Try the interactive demo](https://supermuffins.github.io/skillferry/#demo) to compare two migration instructions in your browser. You can edit the samples without installing the CLI or uploading project files.
+
 For example, Codex and Antigravity can use one copy of a skill while Claude Code uses another. After someone edits just one copy, `audit` identifies the folders to compare.
 
 ```text
